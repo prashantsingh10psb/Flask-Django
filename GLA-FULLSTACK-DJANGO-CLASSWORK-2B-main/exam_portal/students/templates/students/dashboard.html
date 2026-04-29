@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Exam Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #0f1f3d;
+            --gold: #c9a84c;
+            --gold-light: #e8c97a;
+            --cream: #faf8f3;
+            --text: #2c2c2c;
+            --muted: #6b6b6b;
+            --border: #ddd5c0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f0ede6;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: var(--navy);
+            border-bottom: 3px solid var(--gold);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--cream);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand span { color: var(--gold); }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-user .username {
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 300;
+        }
+
+        .btn-logout {
+            padding: 7px 18px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-logout:hover { background: rgba(201,168,76,0.15); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .welcome-card {
+            background: var(--navy);
+            border-radius: 6px;
+            padding: 48px 52px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-card::before {
+            content: '🎓';
+            position: absolute;
+            right: 40px;
+            font-size: 120px;
+            opacity: 0.06;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .welcome-text h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--cream);
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .welcome-text h2 span { color: var(--gold-light); }
+
+        .welcome-text p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .stat-badge {
+            background: rgba(201,168,76,0.15);
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 6px;
+            padding: 20px 28px;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .stat-badge .num {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-light);
+            font-size: 36px;
+        }
+
+        .stat-badge .label {
+            color: rgba(255,255,255,0.4);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .actions-section h3 {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .action-card {
+            background: var(--cream);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            padding: 28px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        .action-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .action-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--navy);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .action-info h4 {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .action-info p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .arrow {
+            margin-left: auto;
+            color: var(--gold);
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">🎓 <span>Exam</span> Portal</div>
+        <div class="nav-user">
+            <span class="username">{{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-card">
+            <div class="welcome-text">
+                <h2>Welcome back, <span>{{ user.get_full_name|default:user.username }}</span></h2>
+                <p>Manage your exam registrations from your dashboard.</p>
+            </div>
+            <div class="stat-badge">
+                <div class="num">{{ submissions }}</div>
+                <div class="label">Submissions</div>
+            </div>
+        </div>
+
+        <div class="actions-section">
+            <h3>Quick Actions</h3>
+            <div class="action-cards">
+                <a href="{% url 'exam_form' %}" class="action-card">
+                    <div class="action-icon">📋</div>
+                    <div class="action-info">
+                        <h4>Fill Exam Form</h4>
+                        <p>Register for upcoming examinations by submitting your details.</p>
+                    </div>
+                    <div class="arrow">→</div>
+                </a>
+
+                <a href="/admin/" class="action-card">
+                    <div class="action-icon">⚙️</div>
+                    <div class="action-info">
+                        <h4>Admin Panel</h4>
+                        <p>View and manage all exam form submissions.</p>
+                    </div>
+                    <div class="arrow">→</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

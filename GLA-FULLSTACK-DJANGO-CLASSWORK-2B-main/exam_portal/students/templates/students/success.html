@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submitted — Exam Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #0f1f3d;
+            --gold: #c9a84c;
+            --gold-light: #e8c97a;
+            --cream: #faf8f3;
+            --text: #2c2c2c;
+            --muted: #6b6b6b;
+            --border: #ddd5c0;
+            --green: #1e6b45;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f0ede6;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: var(--navy);
+            border-bottom: 3px solid var(--gold);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            height: 64px;
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--cream);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand span { color: var(--gold); }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 34px;
+            box-shadow: 0 0 0 8px rgba(15,31,61,0.1);
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 36px;
+        }
+
+        .detail-card {
+            background: var(--cream);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            padding: 28px 32px;
+            text-align: left;
+            margin-bottom: 32px;
+            animation: slideUp 0.4s ease 0.1s both;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-card h3 {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0ede6;
+        }
+
+        .detail-row:last-child { border-bottom: none; }
+
+        .detail-row .key {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            min-width: 120px;
+        }
+
+        .detail-row .val {
+            font-size: 14px;
+            color: var(--text);
+            text-align: right;
+        }
+
+        .badge-success {
+            display: inline-block;
+            background: #e8f5ee;
+            color: var(--green);
+            border: 1px solid #b7dfc9;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 36px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 12px 28px;
+            background: var(--navy);
+            color: var(--gold-light);
+            border: none;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover { background: #1a2f56; }
+
+        .btn-outline {
+            padding: 12px 28px;
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+
+        .btn-outline:hover { border-color: var(--gold); }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">🎓 <span>Exam</span> Portal</div>
+    </nav>
+
+    <div class="container">
+        <div class="success-icon">✓</div>
+        <h1>Form Submitted!</h1>
+        <p class="subtitle">Your exam form has been saved successfully.</p>
+        <div class="badge-success">✔ Saved to Database</div>
+
+        {% if submission %}
+        <div class="detail-card">
+            <h3>Submission Summary</h3>
+            <div class="detail-row">
+                <span class="key">Full Name</span>
+                <span class="val">{{ submission.full_name }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="key">Course</span>
+                <span class="val">{{ submission.course }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="key">Year</span>
+                <span class="val">{{ submission.get_year_display }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="key">Phone</span>
+                <span class="val">{{ submission.phone_number }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="key">Submitted At</span>
+                <span class="val">{{ submission.submitted_at|date:"d M Y, H:i" }}</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="actions">
+            <a href="{% url 'dashboard' %}" class="btn-primary">Back to Dashboard</a>
+            <a href="{% url 'exam_form' %}" class="btn-outline">Fill Another</a>
+        </div>
+    </div>
+</body>
+</html>

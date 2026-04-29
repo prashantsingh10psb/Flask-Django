@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Form — Exam Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #0f1f3d;
+            --gold: #c9a84c;
+            --gold-light: #e8c97a;
+            --cream: #faf8f3;
+            --text: #2c2c2c;
+            --muted: #6b6b6b;
+            --border: #ddd5c0;
+            --error: #c0392b;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f0ede6;
+            min-height: 100vh;
+        }
+
+        nav {
+            background: var(--navy);
+            border-bottom: 3px solid var(--gold);
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--cream);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-brand span { color: var(--gold); }
+
+        .nav-back {
+            color: var(--gold-light);
+            font-size: 13px;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-back:hover { text-decoration: underline; }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-header .tag {
+            display: inline-block;
+            background: var(--navy);
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 2px;
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--text);
+        }
+
+        .page-header p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .form-card {
+            background: var(--cream);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            padding: 36px 40px;
+        }
+
+        .messages {
+            margin-bottom: 24px;
+        }
+
+        .msg-error {
+            background: #fdf0ef;
+            border-left: 3px solid var(--error);
+            padding: 10px 14px;
+            color: var(--error);
+            font-size: 13px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field { margin-bottom: 0; }
+        .field-full { grid-column: 1 / -1; }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            background: #fff;
+            transition: border-color 0.2s;
+            outline: none;
+            resize: vertical;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .field .errorlist {
+            list-style: none;
+            margin-top: 5px;
+        }
+
+        .field .errorlist li {
+            font-size: 12px;
+            color: var(--error);
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-submit {
+            padding: 13px 32px;
+            background: var(--navy);
+            color: var(--gold-light);
+            border: none;
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-submit:hover { background: #1a2f56; transform: translateY(-1px); }
+
+        .btn-cancel {
+            color: var(--muted);
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .btn-cancel:hover { color: var(--text); }
+
+        @media (max-width: 520px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .field-full { grid-column: 1; }
+            .form-card { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">🎓 <span>Exam</span> Portal</div>
+        <a href="{% url 'dashboard' %}" class="nav-back">← Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <div class="tag">Examination Registration</div>
+            <h1>Fill Exam Form</h1>
+            <p>Complete all fields carefully. Your details will be saved upon submission.</p>
+        </div>
+
+        <div class="form-card">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="msg-error">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-grid">
+
+                    <div class="field field-full">
+                        <label for="{{ form.full_name.id_for_label }}">Full Name</label>
+                        {{ form.full_name }}
+                        {{ form.full_name.errors }}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.course.id_for_label }}">Course</label>
+                        {{ form.course }}
+                        {{ form.course.errors }}
+                    </div>
+
+                    <div class="field">
+                        <label for="{{ form.year.id_for_label }}">Year</label>
+                        {{ form.year }}
+                        {{ form.year.errors }}
+                    </div>
+
+                    <div class="field field-full">
+                        <label for="{{ form.address.id_for_label }}">Address</label>
+                        {{ form.address }}
+                        {{ form.address.errors }}
+                    </div>
+
+                    <div class="field field-full">
+                        <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+                        {{ form.phone_number }}
+                        {{ form.phone_number.errors }}
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Submit Form →</button>
+                    <a href="{% url 'dashboard' %}" class="btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
